@@ -1,0 +1,67 @@
+{
+  "project": {
+    "code": "TNR-ARCHIVE",
+    "name": "基于 Spring Boot 的流浪动物 TNR 档案管理系统",
+    "owner": "赵明明",
+    "stage": "frontend-prototype",
+    "stage_name": "前端可点击原型",
+    "stage_version": "1.0",
+    "status": "self-tested",
+    "updated_at": "2026-11-05"
+  },
+  "design": {
+    "direction": "A 护耳档案 FIELD NOTES",
+    "logo": "纯文字 TNR，R 上臂切三角剪耳缺口",
+    "palette": {
+      "primary": "#FF5A1F", "ink": "#1B2E25", "paper": "#F7F3EC",
+      "kraft": "#EDE6D8", "lime": "#D8F23C", "vermilion": "#D92B2B",
+      "text": "#141110", "disabled": "#8A8378"
+    }
+  },
+  "runtime": {
+    "entry": "http://127.0.0.1:8099/",
+    "serve": "cd D:\\jiaguwen\\prototype-app && python -m http.server 8099 --bind 127.0.0.1",
+    "stack": "原生 HTML/CSS/JS，无构建、无 CDN",
+    "ends": [
+      { "code": "pc", "url": "http://127.0.0.1:8099/pc/index.html", "device": "desktop", "screens": 15 },
+      { "code": "h5", "url": "http://127.0.0.1:8099/h5/index.html", "device": "mobile", "screens": 6, "width": 430 }
+    ]
+  },
+  "routes": {
+    "pc": ["dashboard", "animals", "new", "animal/:id", "colonies", "traps", "medical",
+           "release", "followups", "adoption", "funds", "reports", "messages", "ai", "system"],
+    "h5": ["home", "report", "record/:id", "adopt", "qa", "me"]
+  },
+  "assets": {
+    "animals": "assets/animals/*.png（8 张 AI 生成照片）",
+    "style": "assets/css/tnr.css（设计令牌 + 组件）",
+    "data": "data.js（虚构数据）"
+  },
+  "self_test": {
+    "routes_rendered": 21,
+    "routes_expected": 21,
+    "console_errors": 0,
+    "broken_images": 0,
+    "interactions_checked": [
+      "release gate: disabled → enabled after 4th check",
+      "AI parse: skeleton → 12-field draft with confidence",
+      "adoption → deposit → sandbox payment sheet",
+      "follow-up: text → AI structured fields → save"
+    ],
+    "report": "自检报告-前端原型.md"
+  },
+  "known_gaps": [
+    "地图为 SVG 示意底图，未接高德瓦片",
+    "AI 与支付宝为前端模拟，未发真实请求",
+    "无登录页，鉴权留待后端接入",
+    "H5 底部第三项用「领养」替代设计稿的「回访」"
+  ],
+  "next": {
+    "stage": "vue-implementation",
+    "todo": [
+      "拆成 Vue 3 + Element Plus 工程并抽公共组件",
+      "按 150 个接口做 mock 联调",
+      "接 DeepSeek 双模型与支付宝沙箱"
+    ]
+  }
+}
