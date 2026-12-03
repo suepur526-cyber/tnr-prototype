@@ -308,11 +308,12 @@
     <div class="split">
       <div class="card">
         <div class="card-head"><h3>点位分布</h3><span class="mono" style="font-size:11px">按绝育覆盖率着色</span></div>
-        <div class="card-body" style="padding:0">
-          ${mapBlock([
-            { x: 24, y: 32, tip: "1 号 · 86%" }, { x: 52, y: 24, big: true, tip: "3 号 · 69%" },
-            { x: 74, y: 40, tip: "2 号 · 56%" }, { x: 40, y: 68, tip: "4 号 · 80%" }, { x: 82, y: 74, tip: "5 号 · 58%" }
-          ], 330)}
+        <div style="padding:0">
+          <div class="mapimg" style="height:430px;background-image:url('../assets/img/city_map.jpg')">
+            ${[[24, 32], [52, 24, 1], [74, 40], [40, 68], [82, 74]]
+              .map((p, i) => `<i class="pin2 ${p[2] ? "lg" : ""}" style="left:${p[0]}%;top:${p[1]}%"></i>
+                <div class="maptip2" style="left:${p[0]}%;top:${p[1]}%">${["1 号 · 86%", "3 号 · 69%", "2 号 · 56%", "4 号 · 80%", "5 号 · 58%"][i]}</div>`).join("")}
+          </div>
         </div>
       </div>
       <div class="card" style="align-self:start">

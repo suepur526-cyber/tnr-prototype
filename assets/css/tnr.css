@@ -507,3 +507,6 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .three .photo-card img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);display:block}
 /* 稿子里 B1 地图更高、图表更大 */
 .b1 .mapimg{height:372px!important}
+/* 后台最小宽度：窗口太窄时横向滚动，不挤压成一条 */
+body.pcbody{min-width:1180px;overflow-x:auto}
+@media (max-width:1180px){ .topbar .right{display:none} }

@@ -13,9 +13,14 @@
     "direction": "A 护耳档案 FIELD NOTES",
     "logo": "纯文字 TNR，R 上臂切三角剪耳缺口",
     "palette": {
-      "primary": "#FF5A1F", "ink": "#1B2E25", "paper": "#F7F3EC",
-      "kraft": "#EDE6D8", "lime": "#D8F23C", "vermilion": "#D92B2B",
-      "text": "#141110", "disabled": "#8A8378"
+      "primary": "#FF5A1F",
+      "ink": "#1B2E25",
+      "paper": "#F7F3EC",
+      "kraft": "#EDE6D8",
+      "lime": "#D8F23C",
+      "vermilion": "#D92B2B",
+      "text": "#141110",
+      "disabled": "#8A8378"
     }
   },
   "runtime": {
@@ -23,14 +28,48 @@
     "serve": "cd D:\\jiaguwen\\prototype-app && python -m http.server 8099 --bind 127.0.0.1",
     "stack": "原生 HTML/CSS/JS，无构建、无 CDN",
     "ends": [
-      { "code": "pc", "url": "http://127.0.0.1:8099/pc/index.html", "device": "desktop", "screens": 15 },
-      { "code": "h5", "url": "http://127.0.0.1:8099/h5/index.html", "device": "mobile", "screens": 6, "width": 430 }
+      {
+        "code": "pc",
+        "url": "http://127.0.0.1:8099/pc/index.html",
+        "device": "desktop",
+        "screens": 15
+      },
+      {
+        "code": "h5",
+        "url": "http://127.0.0.1:8099/h5/index.html",
+        "device": "mobile",
+        "screens": 7,
+        "width": 430
+      }
     ]
   },
   "routes": {
-    "pc": ["dashboard", "animals", "new", "animal/:id", "colonies", "traps", "medical",
-           "release", "followups", "adoption", "funds", "reports", "messages", "ai", "system"],
-    "h5": ["home", "report", "record/:id", "adopt", "qa", "me"]
+    "pc": [
+      "dashboard",
+      "animals",
+      "new",
+      "animal/:id",
+      "colonies",
+      "traps",
+      "medical",
+      "release",
+      "followups",
+      "adoption",
+      "funds",
+      "reports",
+      "messages",
+      "ai",
+      "system"
+    ],
+    "h5": [
+      "home",
+      "report",
+      "record/:id",
+      "adopt",
+      "track",
+      "qa",
+      "me"
+    ]
   },
   "assets": {
     "animals": "assets/animals/*.png（8 张 AI 生成照片）",
@@ -38,8 +77,8 @@
     "data": "data.js（虚构数据）"
   },
   "self_test": {
-    "routes_rendered": 21,
-    "routes_expected": 21,
+    "routes_rendered": 22,
+    "routes_expected": 22,
     "console_errors": 0,
     "broken_images": 0,
     "interactions_checked": [
