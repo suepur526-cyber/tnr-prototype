@@ -238,7 +238,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .split > .card{align-self:start}
 .drawer{border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);align-self:start;position:sticky;top:16px}
 .todo-list{display:flex;flex-direction:column}
-.todo-list .row-item{display:flex;align-items:center;gap:14px;padding:22px 16px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.todo-list .row-item{display:flex;align-items:center;gap:14px;padding:17px 16px;border-bottom:1px solid var(--line-soft);cursor:pointer}
 .todo-list .row-item:hover{background:#FBEFE7}
 .todo-list .t{font-family:var(--mono);font-size:13px;color:#4a443a;width:52px;flex:none}
 .todo-list .task{font-weight:700;flex:1}
@@ -253,7 +253,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .kpi{flex:1;padding:16px 18px;border-right:1px solid rgba(247,243,236,.16)}
 .kpi:last-child{border-right:0}
 .kpi .k{font-size:12px;opacity:.85}
-.kpi .v{font-family:var(--mono);font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1.1}
+.kpi .v{font-family:var(--mono);font-size:58px;font-weight:700;letter-spacing:-2px;line-height:1.1}
 .kpi .d{font-family:var(--mono);font-size:11px;opacity:.7;margin-top:2px}
 
 /* 三栏工作页（放归校验） */
@@ -442,7 +442,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .shutter{width:86px;height:86px;border-radius:50%;background:var(--orange);border:5px solid #fff;
   box-shadow:0 0 0 2px var(--orange);cursor:pointer}
 .shutter:active{transform:scale(.96)}
-.shutter-stamp{position:absolute;right:8px;top:8px}
+.shutter-stamp{position:absolute;right:2px;top:-2px;font-size:19px;padding:7px 14px;letter-spacing:4px}
 .shutter-cap{text-align:center;font-size:15px;font-weight:700;margin-top:10px}
 .h5-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);text-align:center;
   font-size:11px;color:var(--ash)}
@@ -505,3 +505,5 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .tl3-i .t{font-weight:700;font-size:14px;grid-row:1}
 .tl3-i .s{font-size:12px;color:#5b544a;grid-column:2;grid-row:2;margin-top:2px}
 .three .photo-card img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);display:block}
+/* 稿子里 B1 地图更高、图表更大 */
+.b1 .mapimg{height:372px!important}

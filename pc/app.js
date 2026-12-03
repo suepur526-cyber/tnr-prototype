@@ -105,7 +105,7 @@
               <span style="font-size:12px;font-weight:700">本月抓捕 · 绝育 · 放归</span>
               <span class="mono" style="font-size:11px;color:var(--ash)">目标 30 / 月</span>
             </div>
-            ${trendChart(520, 150)}
+            ${trendChart(520, 172)}
           </div>
         </div>
         <div class="aicard" style="margin-top:18px">

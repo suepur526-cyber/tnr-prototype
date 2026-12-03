@@ -41,7 +41,7 @@
     return `
     ${statusbar("19:36")}
     <div class="h5-head">
-      <span class="wordmark" style="font-size:34px">TN<span class="r">R</span></span>
+      <span class="wordmark" style="font-size:38px">TN<span class="r">R</span></span>
       <span class="h5-head-r mono">西湖区 · 群护点 12</span>
     </div>
     <div class="h5-body">
@@ -87,7 +87,7 @@
     return `
     ${statusbar("9:41")}
     <div class="h5-head">
-      <span class="wordmark" style="font-size:34px">TN<span class="r">R</span></span>
+      <span class="wordmark" style="font-size:38px">TN<span class="r">R</span></span>
       <span class="h5-head-r mono" style="font-size:18px;letter-spacing:1px">02 / 03</span>
     </div>
     <div class="vtab"><span class="mono">TNR · 护耳档案</span><i></i><i></i></div>
@@ -167,7 +167,7 @@
     const list = D.animals.filter((a) => ["已领养", "已放归", "在院"].includes(a.status)).slice(0, 3);
     return `${statusbar("19:36")}
     <div class="h5-head">
-      <span class="wordmark" style="font-size:34px">TN<span class="r">R</span></span>
+      <span class="wordmark" style="font-size:38px">TN<span class="r">R</span></span>
       <span class="h5-head-r mono">领养</span>
     </div>
     <div class="h5-body">
@@ -191,7 +191,7 @@
   function track() {
     return `${statusbar("19:36")}
     <div class="h5-head">
-      <span class="wordmark" style="font-size:34px">TN<span class="r">R</span></span>
+      <span class="wordmark" style="font-size:38px">TN<span class="r">R</span></span>
       <span class="h5-head-r mono">我的回访</span>
     </div>
     <div class="h5-body">
@@ -220,7 +220,7 @@
   function qa() {
     return `${statusbar("19:36")}
     <div class="h5-head">
-      <span class="wordmark" style="font-size:34px">TN<span class="r">R</span></span>
+      <span class="wordmark" style="font-size:38px">TN<span class="r">R</span></span>
       <span class="h5-head-r mono" style="text-align:right;line-height:1.4">知识问答<br>带出处</span>
     </div>
     <div class="h5-body">
@@ -247,7 +247,7 @@
   function me() {
     return `${statusbar("19:36")}
     <div class="h5-head">
-      <span class="wordmark" style="font-size:34px">TN<span class="r">R</span></span>
+      <span class="wordmark" style="font-size:38px">TN<span class="r">R</span></span>
       <span class="h5-head-r mono">我的</span>
     </div>
     <div class="h5-body">
