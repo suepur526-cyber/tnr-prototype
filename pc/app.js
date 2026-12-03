@@ -73,24 +73,16 @@
   /* ---------------- 1 工作台 ---------------- */
   function dashboard() {
     return `
-    <div class="page-title">
-      <div><h1>工作台</h1><div class="sub">TODAY · 2026-11-05 · 西湖区</div></div>
-      <div class="row no-print">
-        <button class="btn ghost sm" data-go="reports">下载周报</button>
-        <button class="btn solid" data-go="new">＋ 新建建档</button>
-      </div>
-    </div>
-    <div class="dash">
-      <div class="dash-left">
+    <div class="b1">
+      <div class="b1-left">
         <div class="kpi-band">
-          ${[["新建档", D.stats.dashboard.created, "较昨日 +2"], ["绝育", D.stats.dashboard.fixed, "较昨日 +1"],
-            ["放归", D.stats.dashboard.released, "较昨日 +0"], ["闭环率", D.stats.dashboard.closure + "%", "目标 70%"]]
+          ${[["新建档", 24, "较昨日 +2"], ["绝育", 19, "较昨日 +1"], ["放归", 17, "较昨日 +0"], ["闭环率", "68%", "目标 70%"]]
             .map((k, i) => `<div class="kpi"><div class="k">${k[0]}</div>
               <div class="v ${i === 3 ? "hl" : ""}">${k[1]}</div><div class="d">${k[2]}</div></div>`).join("")}
         </div>
         <div class="card">
           <div class="card-head"><h3>今日待办</h3><span class="mono" style="font-size:11px;opacity:.8">4 项</span></div>
-          <div class="todo" id="todo">
+          <div class="todo-list">
             ${[["19:00", "西湖公园流浪猫抓捕", "逾期"], ["19:40", "天竺路群护点回访", "待确认"],
                ["20:15", "浙大周边巡查", "待确认"], ["21:00", "龙井村放归点检查", "待确认"]]
               .map((t, i) => `<div class="row-item" data-todo="${i}">
@@ -100,25 +92,24 @@
           </div>
         </div>
       </div>
-      <div class="dash-left">
+      <div class="b1-right">
         <div class="card">
           <div class="card-head"><h3>群护点分布</h3><span class="mono" style="font-size:11px;opacity:.8">12 个点位</span></div>
-          <div style="padding:0">
-            ${mapBlock([
-              { x: 22, y: 30 }, { x: 51, y: 26, big: true, tip: "3 号点位 · 待回访 2" },
-              { x: 74, y: 34 }, { x: 62, y: 62 }, { x: 39, y: 70 }, { x: 84, y: 76 }
-            ], 250)}
+          <div class="mapimg" style="height:330px;background-image:url('../assets/img/city_map.jpg')">
+            ${[[22, 30], [51, 22, 1], [74, 34], [62, 62], [39, 70], [84, 76]]
+              .map((p) => `<i class="pin2 ${p[2] ? "lg" : ""}" style="left:${p[0]}%;top:${p[1]}%"></i>`).join("")}
+            <div class="maptip2" style="left:51%;top:22%">3 号点位 · 待回访 2</div>
           </div>
-          <div style="padding:12px 16px 6px">
+          <div style="padding:14px 16px 8px">
             <div class="between" style="margin-bottom:6px">
               <span style="font-size:12px;font-weight:700">本月抓捕 · 绝育 · 放归</span>
               <span class="mono" style="font-size:11px;color:var(--ash)">目标 30 / 月</span>
             </div>
-            ${trendChart(460, 132)}
+            ${trendChart(520, 150)}
           </div>
         </div>
-        <div class="aicard">
-          <div class="tag">AI</div>
+        <div class="aicard" style="margin-top:18px">
+          <div class="tag mono">AI</div>
           <div class="body">
             <b>3 号点位连续两周无回访记录</b>，且该点位未绝育个体 2 只、逾期回访 2 条；建议今晚 19:40 派单，并顺带补录建档。
             <div class="row" style="margin-top:10px">
@@ -127,23 +118,9 @@
             </div>
           </div>
         </div>
-        <div class="card">
-          <div class="card-head"><h3>最近更新</h3><span class="mono" style="font-size:11px">3 条</span></div>
-          <div style="padding:0">
-            ${D.animals.slice(0, 3).map((a) => `<div class="between" style="padding:10px 16px;border-bottom:1px solid var(--line-soft)">
-              <div class="row" style="gap:10px">
-                <img src="${a.photo}" alt="" style="width:34px;height:34px;object-fit:cover;border:1px solid var(--line)">
-                <div><div class="mono" style="font-size:12px">${a.id}</div>
-                  <div style="font-size:12px;color:#5b544a">${a.coat} · ${a.sex} · ${a.colony.split(" · ")[0]}</div></div>
-              </div>
-              <span class="chip" style="font-size:11px">${a.status}</span>
-            </div>`).join("")}
-          </div>
-        </div>
       </div>
     </div>`;
   }
-
   /* ---------------- 2 档案列表 ---------------- */
   let filter = { tab: "全部", q: "" };
   let selected = D.animals[0].id;
@@ -160,20 +137,17 @@
     const rows = animalRows();
     const a = animal(selected);
     return `
-    <div class="page-title">
-      <div><h1>动物档案</h1><div class="sub">ARCHIVE · 共 ${D.animals.length} 条 · 当前筛选 ${rows.length} 条</div></div>
-      <div class="row no-print"><button class="btn ghost sm" onclick="window.print()">打印档案卡</button>
-        <button class="btn solid" data-go="new">＋ 新建建档</button></div>
-    </div>
-    <div class="between" style="margin-bottom:12px">
+    <div class="between" style="margin-bottom:14px">
       <div class="tabs" id="tabs">
         ${["全部", "待抓捕", "在院", "待放归", "已放归", "已领养"].map((t) =>
           `<div class="tab ${filter.tab === t ? "on" : ""}" data-tab="${t}">${t}</div>`).join("")}
       </div>
-      <div class="searchbox" style="width:240px">
-        <span class="mono" style="font-size:11px;color:var(--ash)">⌕</span>
-        <input id="q" placeholder="TNR-2026-" value="${filter.q}">
-        <button class="btn sm ghost" data-clear style="height:24px">清除</button>
+      <div class="row" style="gap:14px">
+        <div class="searchbox" style="width:250px">
+          <span class="mono" style="font-size:11px;color:var(--ash)">⌕</span>
+          <input id="q" placeholder="TNR-2026-" value="${filter.q}">
+        </div>
+        <span class="link" data-toast="高级筛选（原型）">高级筛选</span>
       </div>
     </div>
     <div class="split" style="grid-template-columns:minmax(0,1fr) 330px">
@@ -222,7 +196,6 @@
       </div>
     </div>`;
   }
-
   /* ---------------- 3 新建建档（AI） ---------------- */
   function newRecord() {
     return `
@@ -458,14 +431,14 @@
     const a = animal("TNR-2026-0137");
     const miss = 4 - Object.values(releaseChecks).filter(Boolean).length;
     return `
-    <div class="page-title">
-      <div><h1>放归核验 · ${a.id}</h1><div class="sub">RELEASE · 四项硬校验，缺一项不给放</div></div>
-      <div class="row no-print"><button class="btn ghost sm" data-go="animals">返回</button></div>
-    </div>
     <div class="three">
-      <div class="card tape" style="padding:14px">
+      <div class="card" style="padding:14px">
         <div class="card-head" style="margin:-14px -14px 12px;padding:10px 14px"><h3>档案摘要</h3></div>
-        <img src="${a.photo}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)">
+        <div class="photo-card">
+          <span class="tape-top"></span>
+          <span class="punches"><i></i><i></i><i></i><i></i></span>
+          <img src="${a.photo}" alt="">
+        </div>
         <div style="margin-top:10px">
           <div class="fact"><span class="k">编号</span><span class="v">${a.id}</span></div>
           <div class="fact"><span class="k">物种</span><span class="v">${a.coat} · ${a.sex}</span></div>
@@ -477,10 +450,11 @@
       <div class="card">
         <div class="card-head"><h3>处理时间线</h3><span class="mono" style="font-size:11px">第 3 天</span></div>
         <div class="card-body">
-          <div class="tl">
-            ${a.timeline.map((t) => `<div class="tl-item ${t.st === "done" ? "done" : "todo"}">
-              <div class="tl-date">${t.d}</div><div class="tl-txt">${t.t}</div>
-              <div class="tl-sub">${t.s}</div></div>`).join("")}
+          <div class="tl3">
+            ${a.timeline.map((t) => `<div class="tl3-i ${t.st === "done" ? "done" : "todo"}">
+              <span class="d mono">${t.d}</span>
+              <span class="t">${t.t}</span>
+              <span class="s">${t.s}</span></div>`).join("")}
           </div>
         </div>
       </div>
@@ -798,9 +772,9 @@
   };
 
   const TITLES = {
-    dashboard: ["工作台", "今日待办与关键指标"], animals: ["动物档案", "ARCHIVE"],
+    dashboard: ["工作台", "今日待办与关键指标"], animals: ["档案", "全部"],
     new: ["新建建档", "STEP 01"], animal: ["档案详情", "DETAIL"], colonies: ["群护点", "COLONY"],
-    traps: ["抓捕", "TRAP"], medical: ["医疗", "MEDICAL"], release: ["放归", "RELEASE"],
+    traps: ["抓捕", "TRAP"], medical: ["医疗", "MEDICAL"], release: ["放归", "TNR-2026-0137"],
     followups: ["回访", "FOLLOW-UP"], adoption: ["领养", "ADOPTION"], funds: ["资金", "FUNDS"],
     reports: ["报表", "REPORTS"], messages: ["消息", "MESSAGES"], ai: ["AI 中心", "AI CENTER"],
     system: ["系统", "SYSTEM"]
@@ -833,8 +807,7 @@
     const [name, arg] = currentRoute();
     const key = name === "animal" ? "animal" : name;
     const fn = SCREENS[key] || dashboard;
-    topbar.innerHTML = `<span class="wordmark" style="font-size:22px">TN<span class="r">R</span></span>
-      <div class="crumb" style="margin-left:6px">${(TITLES[key] || ["", ""])[0]}
+    topbar.innerHTML = `<div class="crumb">${(TITLES[key] || ["", ""])[0]}
         <span class="sep">/</span><span style="font-weight:400;color:var(--ash)">${(TITLES[key] || ["", ""])[1]}</span></div>
       <div class="right"><span>11-05 19:36</span>
         <span class="chip lime" data-go="messages" style="cursor:pointer">AI 有 3 条待确认</span></div>`;
